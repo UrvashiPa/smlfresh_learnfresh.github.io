@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Does Your Brain Learn?</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+}
+h2 { text-align: center; }
+button {
+    padding: 10px 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h2>How Does Your Brain Learn?</h2>
+<p>Answer all questions to discover your learning style.</p>
+
+<form id="pollForm">
+
+<p>1. When learning something new, you prefer:</p>
+<input type="radio" name="q1" value="V"> Seeing pictures or diagrams<br>
+<input type="radio" name="q1" value="A"> Listening to explanations<br>
+<input type="radio" name="q1" value="R"> Reading notes or books<br>
+<input type="radio" name="q1" value="K"> Doing a hands-on activity<br><br>
+
+<p>2. In class, you remember information best when:</p>
+<input type="radio" name="q2" value="V"> You see it written on the board<br>
+<input type="radio" name="q2" value="A"> You hear your teacher say it<br>
+<input type="radio" name="q2" value="R"> You rewrite your notes<br>
+<input type="radio" name="q2" value="K"> You practice or move<br><br>
+
+<p>3. You enjoy learning through:</p>
+<input type="radio" name="q3" value="V"> Charts, maps, mind maps<br>
+<input type="radio" name="q3" value="A"> Podcasts or discussions<br>
+<input type="radio" name="q3" value="R"> Articles and textbooks<br>
+<input type="radio" name="q3" value="K"> Experiments or role-plays<br><br>
+
+<p>4. When you can’t remember something, you:</p>
+<input type="radio" name="q4" value="V"> Visualize it in your mind<br>
+<input type="radio" name="q4" value="A"> Say it out loud<br>
+<input type="radio" name="q4" value="R"> Write it repeatedly<br>
+<input type="radio" name="q4" value="K"> Walk or move while thinking<br><br>
+
+<p>5. You learn vocabulary better by:</p>
+<input type="radio" name="q5" value="V"> Seeing the word in a picture<br>
+<input type="radio" name="q5" value="A"> Hearing someone pronounce it<br>
+<input type="radio" name="q5" value="R"> Reading or writing the word<br>
+<input type="radio" name="q5" value="K"> Using actions or gestures<br><br>
+
+<p>6. Your favourite study tool is:</p>
+<input type="radio" name="q6" value="V"> Flashcards with images<br>
+<input type="radio" name="q6" value="A"> Voice notes<br>
+<input type="radio" name="q6" value="R"> Highlighted notes<br>
+<input type="radio" name="q6" value="K"> Models or hands-on tools<br><br>
+
+<p>7. In group work, you prefer to:</p>
+<input type="radio" name="q7" value="V"> Draw diagrams for the group<br>
+<input type="radio" name="q7" value="A"> Explain ideas out loud<br>
+<input type="radio" name="q7" value="R"> Write summaries<br>
+<input type="radio" name="q7" value="K"> Demonstrate ideas physically<br><br>
+
+<p>8. You get distracted when:</p>
+<input type="radio" name="q8" value="V"> Visual clutter is around you<br>
+<input type="radio" name="q8" value="A"> People talk nearby<br>
+<input type="radio" name="q8" value="R"> You cannot take notes<br>
+<input type="radio" name="q8" value="K"> You must sit still too long<br><br>
+
+<p>9. You understand instructions better when:</p>
+<input type="radio" name="q9" value="V"> Someone shows you<br>
+<input type="radio" name="q9" value="A"> Someone tells you<br>
+<input type="radio" name="q9" value="R"> You read the steps<br>
+<input type="radio" name="q9" value="K"> You try it yourself<br><br>
+
+<p>10. You enjoy:</p>
+<input type="radio" name="q10" value="V"> Seeing beautifully designed slides<br>
+<input type="radio" name="q10" value="A"> Listening to explanations<br>
+<input type="radio" name="q10" value="R"> Reading stories or articles<br>
+<input type="radio" name="q10" value="K"> Activities and movement<br><br>
+
+<button type="button" onclick="getResult()">Submit</button>
+
+</form>
+
+<div id="result" style="margin-top:20px; font-weight:bold;"></div>
+
+<script>
+function getResult() {
+    let counts = {V:0, A:0, R:0, K:0};
+    let form = document.forms["pollForm"];
+
+    for (let i = 1; i <= 10; i++) {
+        let q = form["q" + i].value;
+        counts[q]++;
+    }
+
+    let highest = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+
+    let type = {
+        V: "Visual Learner",
+        A: "Auditory Learner",
+        R: "Reading/Writing Learner",
+        K: "Kinesthetic Learner"
+    };
+
+    let message = {
+        V: "You learn best through pictures, colors, and diagrams.",
+        A: "You learn best through listening, discussions, and spoken instructions.",
+        R: "You learn best through reading and writing.",
+        K: "You learn best through movement, action, and hands-on activities."
+    };
+
+    document.getElementById("result").innerHTML = 
+        "You are a <strong>" + type[highest] + "</strong>!<br>" + message[highest];
+}
+</script>
+
+</body>
+</html>
